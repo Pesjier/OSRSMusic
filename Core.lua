@@ -47,24 +47,24 @@ local function UpdateZoneMusic()
 
     local sameZone = false
 
-    print("OSRSMusic: Zone entered:", zone, "Subzone:", subZone)
+    -- print("OSRSMusic: Zone entered:", zone, "Subzone:", subZone)
 
     if Contains(taverns, zone) then
         PlayMusicInternal(tavernMusic)
         currentZone = zone
-        print("OSRSMusic: Tavern or inn or whatever! Playing", tavernMusic)
+        -- print("OSRSMusic: Tavern or inn or whatever! Playing", tavernMusic)
         return
     end
 
     if zone == currentZone then
         if subZone == currentSubZone then
-            print("OSRSMusic: Same zone.")
+            -- print("OSRSMusic: Same zone.")
             return
         end
         sameZone = true
-        print("OSRSMusic: New subzone!")
+        -- print("OSRSMusic: New subzone!")
     else 
-        print("OSRSMusic: New zone!")
+        -- print("OSRSMusic: New zone!")
     end
     currentZone = zone
     currentSubZone = subZone
@@ -75,17 +75,17 @@ local function UpdateZoneMusic()
     if subTrack then
         PlayMusicInternal(subTrack)
         playedSub = true
-        print("OSRSMusic: Playing track:", subTrack)
+        -- print("OSRSMusic: Playing track:", subTrack)
     elseif track then
         if sameZone == false or playedSub == true then
             PlayMusicInternal(track)
             playedSub = false
-            print("OSRSMusic: Playing track:", track)
+            -- print("OSRSMusic: Playing track:", track)
         else
-            print("OSRSMusic: Didn't find a track, Continuing previous")
+            -- print("OSRSMusic: Didn't find a track, Continuing previous")
         end
     else
-        print("OSRSMusic: Didn't find a track.")
+        -- print("OSRSMusic: Didn't find a track.")
     end
 end
 
@@ -118,3 +118,4 @@ end)
 
 -- Duel start event -> start music
 -- Duel End -> Start normal music
+-- Also create toggle for prints, so we don't have to comment them out all the time
