@@ -1,0 +1,7 @@
+## Interface: 16001
+## Title: OSRSMusic
+## Notes: Replaces zone-music with OSRS music.
+## Author: Ben Dover
+
+Zones.lua
+Core.lua
