@@ -68,5 +68,8 @@ end)
 function SetMusicText(songName)
     songName = songName:gsub("%.ogg$", "") -- Removes .ogg
     songName = songName:gsub("_", " ")
+
+    panel.musicText:SetWidth(panel:GetWidth() * 0.8)
+    panel.musicText:SetWordWrap(false)
     panel.musicText:SetText(songName)
 end

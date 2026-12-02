@@ -8,3 +8,5 @@ SharedVariables.lua
 Zones.lua
 Core.lua
 Panel.lua
+Encounters.lua
+FlightPath.lua

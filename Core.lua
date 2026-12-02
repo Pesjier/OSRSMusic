@@ -6,10 +6,7 @@ local tavernMusic = AzerothZones.tavernMusic
 -- Use for converting mp3s to ogg
 -- for %f in (*.mp3) do ffmpeg -i "%f" -c:a libvorbis -q:a 5 "%~nf.ogg"
 
-local currentZone = nil
-local currentSubZone = nil
 local playedSub = false
-local songPlaying = nil
 
 local function Contains(table, value)
     for _, v in ipairs(table) do
@@ -20,25 +17,7 @@ local function Contains(table, value)
     return false
 end
 
-local function Print_Debug(message)
-    if SharedVariables.debugEnabled then
-        print(message)
-    end
-end
-
-local function PlayMusicInternal(songName)
-    if not (songPlaying == songName) then
-        PlayMusic("Interface\\AddOns\\OSRSMusic\\Music\\" .. songName)
-        songPlaying = songName
-        SetMusicText(songName)
-        -- Potentially add fading
-        -- Potentially add like, short swap protection.
-        -- If we fly, we will often move in and out of the same tracks
-        -- By adding something that waits to swap, we can avoid that maybe?
-    end
-end
-
-local function UpdateZoneMusic()
+function UpdateZoneMusic()
     -- Skip if music not enabled
     if not C_CVar.GetCVarBool("Sound_EnableMusic") or not C_CVar.GetCVarBool("Sound_EnableAllSound") then
         return
@@ -105,20 +84,19 @@ addon:RegisterEvent("CVAR_UPDATE")
 
 -- Need the timer.after because the ingame music override too, and we need to do it after that
 addon:SetScript("OnEvent", function(self, event, arg1, arg2)
+    if not (currentMusicState == "Zone") then
+        return
+    end
     if event == "CVAR_UPDATE" then
         -- When players enables music, wow automatically plays normal music
         -- Here, we try to get around that
         if (arg1 == "Sound_EnableMusic" or arg1 == "Sound_EnableAllSound") and arg2 == "1" then
-            currentZone = nil -- Making sure we always play by doing this
-            currentSubZone = nil -- Making sure we always play by doing this
-            songPlaying = nil
+            ResetMusicStuff()
             C_Timer.After(0, UpdateZoneMusic)
         end
     else
         if event == "PLAYER_ENTERING_WORLD" then -- This is important when like taking the boat and both the songs are the same
-            songPlaying = nil -- Making sure we always play by doing this
-            currentZone = nil -- Making sure we always play by doing this
-            currentSubZone = nil -- Making sure we always play by doing this
+            ResetMusicStuff() -- Making sure we always play by doing this
         end
         C_Timer.After(0, UpdateZoneMusic)
     end
@@ -131,38 +109,3 @@ end)
 
 -- Change zone data to be lists of songs, that we choose from randomly
 -- Same with tavern + encounter music etc
-
-
--- Do this as another lua file probably
--- Encounter start + end event -> Pause music and play encounter music (can have a default)
--- Then run Update event here above to go back to zone music
-
-
--- Use below to check on flight paths, probably make another lua file
--- local onTaxi = false
--- local taxiClickedTime = 0
-
--- hooksecurefunc("TakeTaxiNode", function()
---     taxiClickedTime = GetTime()
--- end)
-
--- local f = CreateFrame("Frame")
--- f:RegisterEvent("PLAYER_CONTROL_LOST")
--- f:RegisterEvent("PLAYER_CONTROL_GAINED")
--- f:RegisterEvent("PLAYER_ENTERING_WORLD")
-
--- f:SetScript("OnEvent", function(self, event)
---     if event == "PLAYER_CONTROL_LOST" then
---         -- Confirm the control loss happened right after clicking a flight node
---         if (GetTime() - taxiClickedTime) < 1 or UnitOnTaxi("player") then
---             onTaxi = true
---             print("Entered flight path")
---         end
---     elseif event == "PLAYER_CONTROL_GAINED" and onTaxi then
---         onTaxi = false
---         print("Exited flight path")
---     elseif event == "PLAYER_ENTERING_WORLD" then
---         -- Handles logging in or reloading UI mid-flight
---         onTaxi = UnitOnTaxi("player")
---     end
--- end)

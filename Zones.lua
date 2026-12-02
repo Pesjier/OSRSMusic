@@ -3,7 +3,8 @@ AzerothZones = {
 
     encounters = {
         -- Same as zones but for bosses I guess
-
+        ["Baron Rivendare"] = "Sea Shanty2.ogg",
+        ["Targorr the Dread"] = "Sea Shanty2.ogg",
     },
     encounterDefault = "Roots_and_Flutes.ogg",
 
@@ -20,7 +21,7 @@ AzerothZones = {
     },
     tavernMusic = "Flute Salad.ogg",
 
-    flightMusic = "Flute Salad.ogg",
+    flightMusic = "On_the_Wing.ogg",
     
     zones = {
 
@@ -44,8 +45,14 @@ AzerothZones = {
         ["The Deadmines"] = "Sea Shanty.ogg",
         ["Wailing Caverns"] = "Cave of the Goblins.ogg",
         ["Shadowfang Keep"] = "The Slayer.ogg",
+
         ["Blackfathom Deeps"] = "Moody.ogg",
-        ["The Stockade"] = "Evil Bob's Island.ogg",
+        ["Moonshrine Sanctum"] = false,
+        ["Moonshrine Ruins"] = false,
+        ["The Pool of Ask'ar"] = false,
+        ["Aku'mai's Lair"] = false,
+
+        ["Stormwind Stockade"] = "Evil Bob's Island.ogg",
         ["Excavation Site"] = "Karamja Jam.ogg",
         ["City of Dalaran"] = "Magical Journey.ogg",
         ["Gnomeregan"] = "Gnome Theme.ogg",
@@ -97,8 +104,10 @@ AzerothZones = {
         ["Scholomance"] = "The Terrible Tower.ogg",
 
         ["Stratholme"] = "City of the Dead.ogg", -- Check if needs to split
+        ["Elder's Square"] = false,
         ["Market Row"] = false,
         ["Crusader's Square"] = false,
+        ["The Gauntlet"] = false,
         ["The Scarlet Bastion"] = "Burning_Desire.ogg",
         ["The Hall of Lights"] = false,
         ["The Hoard"] = false,
