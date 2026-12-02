@@ -2,6 +2,9 @@
 ## Title: OSRSMusic
 ## Notes: Replaces zone-music with OSRS music.
 ## Author: Ben Dover
+## SavedVariables: SharedVariables
 
+SharedVariables.lua
 Zones.lua
 Core.lua
+Panel.lua

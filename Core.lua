@@ -20,10 +20,17 @@ local function Contains(table, value)
     return false
 end
 
+local function Print_Debug(message)
+    if SharedVariables.debugEnabled then
+        print(message)
+    end
+end
+
 local function PlayMusicInternal(songName)
     if not (songPlaying == songName) then
         PlayMusic("Interface\\AddOns\\OSRSMusic\\Music\\" .. songName)
         songPlaying = songName
+        SetMusicText(songName)
         -- Potentially add fading
         -- Potentially add like, short swap protection.
         -- If we fly, we will often move in and out of the same tracks
@@ -47,24 +54,25 @@ local function UpdateZoneMusic()
 
     local sameZone = false
 
-    -- print("OSRSMusic: Zone entered:", zone, "Subzone:", subZone)
+    Print_Debug("OSRSMusic: Zone entered: " .. tostring(zone) .. " Subzone: " .. tostring(subZone))
 
-    if Contains(taverns, zone) then
+    if Contains(taverns, zone) or Contains(taverns, subZone) then
         PlayMusicInternal(tavernMusic)
-        currentZone = zone
-        -- print("OSRSMusic: Tavern or inn or whatever! Playing", tavernMusic)
+        currentZone = nil
+        currentSubZone = nil
+        Print_Debug("OSRSMusic: Tavern or inn or whatever! Playing " .. tostring(tavernMusic))
         return
     end
 
     if zone == currentZone then
         if subZone == currentSubZone then
-            -- print("OSRSMusic: Same zone.")
+            Print_Debug("OSRSMusic: Same zone.")
             return
         end
         sameZone = true
-        -- print("OSRSMusic: New subzone!")
+        Print_Debug("OSRSMusic: New subzone!")
     else 
-        -- print("OSRSMusic: New zone!")
+        Print_Debug("OSRSMusic: New zone!")
     end
     currentZone = zone
     currentSubZone = subZone
@@ -75,17 +83,17 @@ local function UpdateZoneMusic()
     if subTrack then
         PlayMusicInternal(subTrack)
         playedSub = true
-        -- print("OSRSMusic: Playing track:", subTrack)
+        Print_Debug("OSRSMusic: Playing track: " .. tostring(subTrack))
     elseif track then
         if sameZone == false or playedSub == true then
             PlayMusicInternal(track)
             playedSub = false
-            -- print("OSRSMusic: Playing track:", track)
+            Print_Debug("OSRSMusic: Playing track: " .. tostring(track))
         else
-            -- print("OSRSMusic: Didn't find a track, Continuing previous")
+            Print_Debug("OSRSMusic: Didn't find a track, Continuing previous")
         end
     else
-        -- print("OSRSMusic: Didn't find a track.")
+        Print_Debug("OSRSMusic: Didn't find a track.")
     end
 end
 
@@ -107,7 +115,7 @@ addon:SetScript("OnEvent", function(self, event, arg1, arg2)
             C_Timer.After(0, UpdateZoneMusic)
         end
     else
-        if event == "PLAYER_ENTERING_WORLD" then
+        if event == "PLAYER_ENTERING_WORLD" then -- This is important when like taking the boat and both the songs are the same
             songPlaying = nil -- Making sure we always play by doing this
             currentZone = nil -- Making sure we always play by doing this
             currentSubZone = nil -- Making sure we always play by doing this
@@ -116,6 +124,45 @@ addon:SetScript("OnEvent", function(self, event, arg1, arg2)
     end
 end)
 
--- Duel start event -> start music
--- Duel End -> Start normal music
--- Also create toggle for prints, so we don't have to comment them out all the time
+-- Also check how to save variables locally, to keep debug activated and the random stuff underneath etc
+-- Random music to zone everytime this is loaded?
+-- Random songs all the time or something
+
+
+-- Change zone data to be lists of songs, that we choose from randomly
+-- Same with tavern + encounter music etc
+
+
+-- Do this as another lua file probably
+-- Encounter start + end event -> Pause music and play encounter music (can have a default)
+-- Then run Update event here above to go back to zone music
+
+
+-- Use below to check on flight paths, probably make another lua file
+-- local onTaxi = false
+-- local taxiClickedTime = 0
+
+-- hooksecurefunc("TakeTaxiNode", function()
+--     taxiClickedTime = GetTime()
+-- end)
+
+-- local f = CreateFrame("Frame")
+-- f:RegisterEvent("PLAYER_CONTROL_LOST")
+-- f:RegisterEvent("PLAYER_CONTROL_GAINED")
+-- f:RegisterEvent("PLAYER_ENTERING_WORLD")
+
+-- f:SetScript("OnEvent", function(self, event)
+--     if event == "PLAYER_CONTROL_LOST" then
+--         -- Confirm the control loss happened right after clicking a flight node
+--         if (GetTime() - taxiClickedTime) < 1 or UnitOnTaxi("player") then
+--             onTaxi = true
+--             print("Entered flight path")
+--         end
+--     elseif event == "PLAYER_CONTROL_GAINED" and onTaxi then
+--         onTaxi = false
+--         print("Exited flight path")
+--     elseif event == "PLAYER_ENTERING_WORLD" then
+--         -- Handles logging in or reloading UI mid-flight
+--         onTaxi = UnitOnTaxi("player")
+--     end
+-- end)

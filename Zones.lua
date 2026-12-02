@@ -1,5 +1,12 @@
 -- Divided in zones and then subzones underneath within that zone
 AzerothZones = {
+
+    encounters = {
+        -- Same as zones but for bosses I guess
+
+    },
+    encounterDefault = "Roots_and_Flutes.ogg",
+
     taverns = {
         -- This is taverns, inns etc.
         -- For some reason they're not subzones of other zones. For now I will just have one song for all of them.
@@ -9,8 +16,11 @@ AzerothZones = {
         "Gallows' End Tavern",
         "Deepwater Tavern",
         "The Drunken Dwarf",
+        "The Salty Sailor Tavern",
     },
     tavernMusic = "Flute Salad.ogg",
+
+    flightMusic = "Flute Salad.ogg",
     
     zones = {
 
@@ -44,13 +54,32 @@ AzerothZones = {
         ["Razorfen Downs"] = "Contest.ogg",
         ["The Drowned City"] = "Aztec.ogg",
         ["Krol'dok Stronghold"] = "Legion.ogg",
+
         ["Uldaman"] = "Expedition.ogg",
+        ["Hall of the Keepers"] = false,
+        ["Map Chamber"] = false,
+
         ["Zul'Farrak"] = "Tribal.ogg",
         ["Maraudon"] = "Dogs of War.ogg",
         ["Alcaz Prison"] = "Spooky2.ogg",
+
         ["Blackmaw Hold"] = "The Mad Mole.ogg",
-        ["Shaper's Terrace"] = "Expedition.ogg",
+        ["The Cave"] = false,
+        ["Blackmaw Grove"] = false,
+        ["Defiled Peak"] = false,
+        ["Bonesnout's Thicket"] = false,
+
+        ["Shaper's Terrace "] = "Expedition.ogg",
+        ["The Shaper's Terrace"] = "Expedition.ogg",
+        ["Terrace Overlook"] = false,
+        ["The Verdant Plains"] = false,
+        ["Ruby Spring"] = false,
+        ["The Hidden Wash"] = false,
+        ["Walk of Communion"] = false,
+
         ["The Temple of Atal'Hakkar"] = "Everlasting.ogg",
+        ["The Pit of Sacrifice"] = false,
+        ["Chamber of the Dreamer"] = false,
 
         ["Blackrock Depths"] = "In the Pits.ogg",
         ["Detention Block"] = false,
@@ -66,7 +95,14 @@ AzerothZones = {
 
         ["Dire Maul"] = "Knightly.ogg", -- Check if needs to split
         ["Scholomance"] = "The Terrible Tower.ogg",
+
         ["Stratholme"] = "City of the Dead.ogg", -- Check if needs to split
+        ["Market Row"] = false,
+        ["Crusader's Square"] = false,
+        ["The Scarlet Bastion"] = "Burning_Desire.ogg",
+        ["The Hall of Lights"] = false,
+        ["The Hoard"] = false,
+
         ["Blackrock Spire"] = "Underground.ogg", -- Check if needs to split
 
         -- Raids
@@ -194,6 +230,7 @@ AzerothZones = {
         -- Deadwind Pass
         ["Deadwind Pass"] = "Dangerous Road.ogg",
         ["Deadman's Crossing"] = "Spooky2.ogg",
+        ["Sleeping Gorge"] = false,
         ["Karazhan"] = "Baroque.ogg",
         ["The Vice"] = "Scape Cave.ogg",
 
@@ -201,7 +238,9 @@ AzerothZones = {
         ["Desolace"] = "Long Way Home.ogg",
         ["Nijel's Point"] = false,
         ["Thunder Axe Fortress"] = "Barbarianism.ogg",
+        ["Ethel Rethor"] = "Nightfall.ogg",
         ["Sargeron"] = "Deep Wildy.ogg",
+        ["Ghost Walker Post"] = false,
         ["Valley of Spears"] = "Autumn_Voyage.ogg",
         ["Mannoroc Coven"] = "Deep Wildy.ogg",
         ["Broken Spear Village"] = "Arboretum.ogg",
@@ -272,9 +311,7 @@ AzerothZones = {
         ["Tranquil Gardens Cemetery"] = "Labyrinth.ogg",
         ["Darkshire"] = "Hermit.ogg",
         ["The Darkened Bank"] = "Shine.ogg",
-        ["Brackwell Pumpkin Patch"] = false,
         ["Fargodeep Mine"] = "No_Way_Out.ogg",
-        ["Forest's Edge"] = "On_the_Wing.ogg",
         ["Raven Hill"] = "Inspiration.ogg",
         ["The Stonefield Farm"] = "Lost_Soul.ogg",
         ["Vul'Gol Ogre Mound"] = "Major_Miner.ogg",
@@ -291,8 +328,8 @@ AzerothZones = {
         ["Dustwallow Bay"] = false,
         ["Foothold Citadel"] = false,
         ["Ironclad Prison"] = false,
-        ["Lost Point"] = "Lost_Sould.ogg",
-        ["Moggle Point"] = "Lost_Sould.ogg",
+        ["Lost Point"] = "Lost_Soul.ogg",
+        ["Moggle Point"] = "Lost_Soul.ogg",
         ["Sentry Point"] = "Doorways.ogg",
         ["Stonemaul Ruins"] = "Legion.ogg",
         ["The Den of Flame"] = "Faerie.ogg",
@@ -303,21 +340,22 @@ AzerothZones = {
 
         -- Eastern Plaguelands
         ["Eastern Plaguelands"] = "Witching.ogg",
-        ["Blackwood Lake"] = "Lost_Sould.ogg",
+        ["Blackwood Lake"] = "Lost_Soul.ogg",
         ["Browman Mill"] = "Chamber.ogg",
         ["Corin's Crossing"] = "Cellar_Song.ogg",
         ["Darrowmere Lake"] = "Deep Wildy.ogg",
         ["Darrowshire"] = "A_Dangerous_Game.ogg",
         ["Eastwall Gate"] = false,
         ["Eastwall Tower"] = false,
-        ["Lake Mereldar"] = "Lost_Sould.ogg",
+        ["Lake Mereldar"] = "Lost_Soul.ogg",
         ["Light's Hope Chapel"] = "Attention.ogg",
         ["Mazra'Alor"] = "Deep Wildy.ogg",
         ["New Avalon"] = "Camelot.ogg",
-        ["Northdale"] = "Lost_Sould.ogg",
+        ["Northdale"] = "Lost_Soul.ogg",
         ["Northpass Tower"] = false,
         ["Pestilent Scar"] = false,
-        ["Plaguewood"] = "Lost_Sould.ogg",
+        ["Infectis Scar"] = false,
+        ["Plaguewood"] = "Lost_Soul.ogg",
         ["Quel'Lithien Lodge"] = "Breeze.ogg",
         ["Scarlet Base Camp"] = "Burning_Desire.ogg",
         ["Scourgehold"] = false,
@@ -326,7 +364,7 @@ AzerothZones = {
         ["The Green Belt"] = "Deep Wildy.ogg",
         ["The Marris Stead"] = "Chamber.ogg",
         ["The Scarlet Basilica"] = false,
-        ["The Thondoril River"] = "Bone_Dance.ogg",
+        ["Thondroril River"] = "Bone_Dance.ogg",
         ["Tyr's Hand"] = "Burning_Desire.ogg",
         ["Zul'Mashar"] = "Jungle Troubles.ogg",
 
@@ -339,6 +377,8 @@ AzerothZones = {
         ["Jasperload Mine"] = "Rat Hunt.ogg",
         ["Mirror Lake"] = "Neverland.ogg",
         ["Mirror Lake Orchard"] = false,
+        ["Brackwell Pumpkin Patch"] = false,
+        ["Forest's Edge"] = "On_the_Wing.ogg",
         ["Northshire Vineyards"] = "Stagnant.ogg",
         ["Stone Cairn Lake"] = "Magic_Dance.ogg",
         ["Tower of Azora"] = "Arcane.ogg",
@@ -373,11 +413,13 @@ AzerothZones = {
         ["Isle of Dread"] = "The Tower.ogg",
         ["The Forgotten Coast"] = "Scape_Sail.ogg",
         ["Feral Scar Vale"] = "Deep Wildy.ogg",
-        ["Ruins of Isilden"] = "Still Night.ogg",
+        ["Ruins of Isildien"] = "Still Night.ogg",
         ["The Writhing Deep"] = false,
         ["Grimtotem Compound"] = "Military_Life.ogg",
         ["Camp Mojache"] = "Quest.ogg",
+        ["High Wilderness"] = false,
         ["Lower Wilds"] = "Tiptoe.ogg",
+        ["Sardor Isle"] = false,
         ["Thalanaar"] = "Quest.ogg",
 
         -- Hillsbrad Foothills
@@ -490,8 +532,12 @@ AzerothZones = {
         ["Lakeridge Highway"] = "Find_My_Way.ogg",
         ["Galardell Valley"] = "The Shadow.ogg",
         ["Stonewatch"] = "Heavy_Security.ogg",
-        ["Tower of Ilgalar"] = "Gnome Village.ogg",
+        ["Stonewatch Keep"] = "Heavy_Security.ogg",
+        ["Stonewatch Tower"] = "Heavy_Security.ogg",
+        ["Tower of Ilgalar"] = "Legion.ogg",
         ["Render's Valley"] = "Stalkers.ogg",
+        ["Render's Camp"] = "Stalkers.ogg",
+        ["Render's Rock"] = "Stalkers.ogg",
         ["Stonewatch Falls"] = "Temple_of_the_Eye.ogg",
         ["Blackrock Pass"] = "Inferno.ogg",
 
@@ -611,11 +657,14 @@ AzerothZones = {
         ["Stormwind Keep"] = "Camelot.ogg",
         ["The Park"] = "Yesteryear.ogg",
         ["Mage Quarter"] = "Arcane.ogg",
+        ["Wizard's Sanctum"] = "Autumn_Voyage.ogg",
         ["Trade District"] = "The Trade Parade.ogg",
         ["Valley of Heroes"] = "Scape Main.ogg",
         ["Dwarven District"] = "Adventure.ogg",
         ["Stormwind Harbor"] = "Sea Shanty2.ogg",
         ["Cathedral Square"] = "Soundscape.ogg",
+        ["Cathedral of Light"] = "Soundscape.ogg",
+        ["Royal Library"] = "Camelot.ogg",
 
         -- Stranglethorn Vale
         ["Stranglethorn Vale"] = "Monkey Madness.ogg",
@@ -638,7 +687,10 @@ AzerothZones = {
         ["Ruins of Jubuwal"] = "Jungly_2.ogg",
         ["Ruins of Aboraz"] = "Jungly_2.ogg",
         ["Crystalvein Mine"] = "7th_Realm.ogg",
+        ["Bloodsail Compound"] = "Sea Shanty.ogg",
         ["Bal'lal Ruins"] = "Jungly_2.ogg",
+        ["Southern Savage Coast"] = "Sea Shanty.ogg",
+        ["Zuuldaia Ruins"] = false,
 
         -- Swamp of Sorrows
         ["Swamp of Sorrows"] = "Stagnant.ogg",
@@ -746,6 +798,7 @@ AzerothZones = {
         ["Jintha'Alor"] = "Dogfight.ogg",
         ["Revantusk Village"] = "Reggae.ogg",
         ["Wildhammer Keep"] = "On_The_Wing.ogg",
+        ["Plaguemist Ravine"] = "Spooky2.ogg",
 
         -- Thousand Needles
         ["Thousand Needles"] = "Deep Wildy.ogg",
@@ -830,11 +883,11 @@ AzerothZones = {
         ["The Sewers"] = "City of the Dead.ogg",
 
         -- Western Plaguelands
-        ["Western Plaguelands"] = "Dangerous.ogg",
+        ["Western Plaguelands"] = "Spooky2.ogg",
         ["Caer Darrow"] = "Bone_Dance.ogg",
         ["Chillwind Camp"] = "Burning_Desire.ogg",
         ["Dalson's Tears"] = "Doorways.ogg",
-        ["Darrowmere Lake"] = false,
+        ["Darrowmere Lake"] = "Dangerous.ogg",
         ["Felstone Field"] = "Dark.ogg",
         ["Gahrron's Withering"] = false,
         ["Hearthglen"] = "Dark.ogg",
