@@ -48,6 +48,7 @@ onStart:RegisterEvent("ADDON_LOADED")
 onStart:SetScript("OnEvent", function(self, event, addonName)
     if addonName == "OSRSMusic" then
         UpdateDebugButton()
+        UpdatePlayingLabel(C_CVar.GetCVarBool("Sound_EnableMusic") and C_CVar.GetCVarBool("Sound_EnableAllSound"), "TEMP")
     end
 end)
 
@@ -72,4 +73,12 @@ function SetMusicText(songName)
     panel.musicText:SetWidth(panel:GetWidth() * 0.8)
     panel.musicText:SetWordWrap(false)
     panel.musicText:SetText(songName)
+end
+
+function UpdatePlayingLabel(val, text)
+    if val then
+        header:SetText("|cff22c55eOSRS: ".. text ..  "|r")
+    else
+        header:SetText("|cffff0000OSRS: DISABLED|r")
+    end
 end

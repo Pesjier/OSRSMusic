@@ -3,8 +3,22 @@ AzerothZones = {
 
     encounters = {
         -- Same as zones but for bosses I guess
-        ["Baron Rivendare"] = "Sea Shanty2.ogg",
         ["Targorr the Dread"] = "Sea Shanty2.ogg",
+
+        -- Strat
+        ["Baron Rivendare"] = "Sea Shanty2.ogg",    
+
+        -- Shapers
+        ["Titanosaur"] = false,
+        ["Venomridge"] = false,
+        ["Thunderhoof"] = false,
+        ["Cinder"] = false,
+        ["Snowtalon"] = false,
+        ["Bolt"] = false,
+        ["Vitrix"] = false,
+        ["Ravasaur Hunters"] = false, -- Izha + Tor
+        ["Direhorn Matriarch"] = false,
+        ["Nanaya"] = false,
     },
     encounterDefault = "Roots_and_Flutes.ogg",
 
@@ -53,7 +67,7 @@ AzerothZones = {
         ["Aku'mai's Lair"] = false,
 
         ["Stormwind Stockade"] = "Evil Bob's Island.ogg",
-        ["Excavation Site"] = "Karamja Jam.ogg",
+        ["Excavation Site: Wetlands"] = "Karamja Jam.ogg",
         ["City of Dalaran"] = "Magical Journey.ogg",
         ["Gnomeregan"] = "Gnome Theme.ogg",
         ["Razorfen Kraul"] = "Contest.ogg",
@@ -109,10 +123,13 @@ AzerothZones = {
         ["Crusader's Square"] = false,
         ["The Gauntlet"] = false,
         ["The Scarlet Bastion"] = "Burning_Desire.ogg",
-        ["The Hall of Lights"] = false,
-        ["The Hoard"] = false,
+        ["The Hall of Lights"] = "Burning_Desire.ogg",
+        ["The Hoard"] = "Burning_Desire.ogg",
 
         ["Blackrock Spire"] = "Underground.ogg", -- Check if needs to split
+        ["Dragonspite Hall"] = false,
+        ["Blackrock Stadium"] = "Dwarven_Domain.ogg",
+        ["The Furnace"] = false,
 
         -- Raids
         ["Barrow Deeps"] = "Courage.ogg",
@@ -455,6 +472,7 @@ AzerothZones = {
         ["The Mystic Ward"] = "7th_Realm.ogg",
         ["The Forlorn Cavern"] = "Aztec.ogg",
         ["Hall of Explorers"] = "Baroque.ogg",
+        ["The Library"] = "Baroque.ogg",
         ["The Military Ward"] = "Are_You_Not_Entertained.ogg",
         ["The High Seat"] = "Dwarven_Domain.ogg",
         ["Gates of Ironforge"] = "Adventure.ogg",
@@ -505,9 +523,9 @@ AzerothZones = {
         ["Fire Stone Mesa"] = false,
         ["Galak Camp"] = "Village.ogg",
         ["Gloomrise"] = false,
-        ["Kodo Rock"] = false,
-        ["Mantle Rock"] = false,
-        ["Palemane Rock"] = false,
+        ["Kodo Rock"] = "Mudskipper_Melody.ogg",
+        ["Mantle Rock"] = "Mudskipper_Melody.ogg",
+        ["Palemane Rock"] = "Mudskipper_Melody.ogg",
         ["Ravaged Caravan"] = "Major_Miner.ogg",
         ["Red Cloud Mesa"] = false,
         ["Red Rocks"] = "Lost_Soul.ogg",
@@ -523,7 +541,7 @@ AzerothZones = {
         ["Windfury Ridge"] = false,
 
         -- Orgrimmar
-        ["Orgrimmar"] = "Barbarianism.ogg",
+        ["Orgrimmar"] = "Mudskipper_Melody.ogg",
         ["The Valley of Spirits"] = "Jungle Hunt.ogg",
         ["The Valley of Strength"] = "Tribal.ogg",
         ["The Cleft of Shadow"] = "Spooky2.ogg",
@@ -555,7 +573,7 @@ AzerothZones = {
         ["Ashwood's Fall"] = false,
         ["Bolder'ok"] = "The_Militia.ogg",
         ["Bristle Hills"] = "Quest.ogg",
-        ["Eastwind Shore"] = false,
+        ["Eastwind Shore"] = "Pheasant_Peasant.ogg",
         ["Elbrim's Farm"] = "Unknown Land.ogg",
         ["Farholde Keep"] = "The_City_of_Sun.ogg",
         ["Forlorn Pit"] = "The_Emir's_Arena.ogg",
@@ -644,7 +662,7 @@ AzerothZones = {
         ["Boulderslide Cavern"] = false,
         ["Boulderslide Ravine"] = "Major_Miner.ogg",
         ["Camp Aparaje"] = "Magic_Dance.ogg",
-        ["Cragpool Lake"] = false,
+        ["Cragpool Lake"] = "Pheasant_Peasant.ogg",
         ["Greatwood Vale"] = false,
         ["Grimtotem Post"] = "Military_Life.ogg",
         ["Malaka'jin"] = false,
@@ -699,7 +717,7 @@ AzerothZones = {
         ["Bloodsail Compound"] = "Sea Shanty.ogg",
         ["Bal'lal Ruins"] = "Jungly_2.ogg",
         ["Southern Savage Coast"] = "Sea Shanty.ogg",
-        ["Zuuldaia Ruins"] = false,
+        ["Zuuldaia Ruins"] = "Jungly_2.ogg",
 
         -- Swamp of Sorrows
         ["Swamp of Sorrows"] = "Stagnant.ogg",
@@ -714,7 +732,7 @@ AzerothZones = {
         -- Tanaris
         ["Tanaris"] = "Arabian.ogg",
         ["Gadgetzan"] = "Al Kharid.ogg",
-        ["Sandsorrow Watch"] = false,
+        ["Sandsorrow Watch"] = "Pheasant_Peasant.ogg",
         ["Abyssal Sands"] = "Dunes_of_Eternity.ogg",
         ["The Noxious Lair"] = "Dangerous Road.ogg",
         ["Thistleshrub Valley"] = "Distant_Land.ogg",
@@ -760,7 +778,7 @@ AzerothZones = {
         ["Bael Modan"] = "Dwarf_Theme.ogg",
         ["Bael'dun Keep"] = "Dwarven_Domain.ogg",
         ["Blackthorn Ridge"] = false,
-        ["Boulder Lode Mine"] = false,
+        ["Boulder Lode Mine"] = "Gnomeball.ogg",
         ["Bramblescar"] = false,
         ["Camp Taurajo"] = "Tribal.ogg",
         ["Dreadmist Den"] = "The Shadow.ogg",
@@ -965,12 +983,12 @@ AzerothZones = {
         ["Lake Kel'Theril"] = "Anywhere.ogg",
         ["Mazthoril"] = false,
         ["Moon Horror Den"] = "Everlasting.ogg",
-        ["Owl Wing Thicket"] = false,
+        ["Owl Wing Thicket"] = "Pheasant_Peasant.ogg",
         ["Starfall Village"] = "Arboretum.ogg",
         ["The Hidden Grove"] = false,
         ["The Ruins of Kel'Theril"] = "Arcane.ogg",
         ["Timbermaw Post"] = "Dogs of War.ogg",
-        ["Winterfall Village"] = false,
+        ["Winterfall Village"] = "Gnomeball.ogg",
 
         -- Zephras Isle
         ["Zephras Isle"] = "Unknown Land.ogg",
@@ -980,7 +998,7 @@ AzerothZones = {
         ["Falaath Village"] = "Camelot.ogg",
         ["Gustberry Lowlands"] = "Into_the_Blue.ogg",
         ["Nightclaw Cavern"] = "A_Dangerous_Game.ogg",
-        ["Overlook Standing Stones"] = false,
+        ["Overlook Standing Stones"] = "Gnomeball.ogg",
         ["Rise of Spirits"] = false,
         ["Rohashi Spires"] = false,
         ["Ruins of Ban'aethal"] = "Expedition.ogg",
@@ -988,18 +1006,18 @@ AzerothZones = {
         ["Shadowgale Forest"] = "Assault_and_Battery.ogg",
         ["Shen'dar Highlands"] = "Tiptoe.ogg",
         ["Shen'dar Village"] = "Relleka.ogg",
-        ["Shriekling den"] = false,
+        ["Shriekling den"] = "Pheasant_Peasant.ogg",
         ["Shrine of Akir"] = "Bone_Dry.ogg",
         ["Skywall"] = false,
         ["Thendal Cave"] = "Wrath_and_Ruin.ogg",
         ["Thendal Grove"] = false,
-        ["Thendal Standing Stones"] = false,
+        ["Thendal Standing Stones"] = "Gnomeball.ogg",
         ["Thendal Village"] = "Yesteryear.ogg",
         ["Valanaar"] = "Brimstail's_Scales.ogg",
         ["Valanaar Skydocks"] = "Adventure.ogg",
         ["West Pylon Watchtower"] = false,
         ["Windfield Orchard"] = false,
         ["Windsong Lake"] = "Crashing_Waves.ogg",
-        ["Windsong Standing Stones"] = false,
+        ["Windsong Standing Stones"] = "Gnomeball.ogg",
     }
 }

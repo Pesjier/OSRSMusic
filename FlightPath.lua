@@ -9,7 +9,7 @@ flightFrame:RegisterEvent("PLAYER_CONTROL_LOST")
 flightFrame:RegisterEvent("PLAYER_CONTROL_GAINED")
 flightFrame:RegisterEvent("PLAYER_ENTERING_WORLD")
 
-local function StartFlightMusic()
+function StartFlightMusic()
     PlayMusicInternal(AzerothZones.flightMusic)
 end
 

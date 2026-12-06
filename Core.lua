@@ -18,11 +18,6 @@ local function Contains(table, value)
 end
 
 function UpdateZoneMusic()
-    -- Skip if music not enabled
-    if not C_CVar.GetCVarBool("Sound_EnableMusic") or not C_CVar.GetCVarBool("Sound_EnableAllSound") then
-        return
-    end
-
     local zone = GetZoneText()
     local subZone = GetSubZoneText()
 
@@ -80,26 +75,16 @@ addon:RegisterEvent("PLAYER_ENTERING_WORLD")
 addon:RegisterEvent("ZONE_CHANGED_NEW_AREA")
 addon:RegisterEvent("ZONE_CHANGED")
 addon:RegisterEvent("ZONE_CHANGED_INDOORS")
-addon:RegisterEvent("CVAR_UPDATE")
 
 -- Need the timer.after because the ingame music override too, and we need to do it after that
-addon:SetScript("OnEvent", function(self, event, arg1, arg2)
+addon:SetScript("OnEvent", function(self, event)
     if not (currentMusicState == "Zone") then
         return
     end
-    if event == "CVAR_UPDATE" then
-        -- When players enables music, wow automatically plays normal music
-        -- Here, we try to get around that
-        if (arg1 == "Sound_EnableMusic" or arg1 == "Sound_EnableAllSound") and arg2 == "1" then
-            ResetMusicStuff()
-            C_Timer.After(0, UpdateZoneMusic)
-        end
-    else
-        if event == "PLAYER_ENTERING_WORLD" then -- This is important when like taking the boat and both the songs are the same
-            ResetMusicStuff() -- Making sure we always play by doing this
-        end
-        C_Timer.After(0, UpdateZoneMusic)
+    if event == "PLAYER_ENTERING_WORLD" then -- This is important when like taking the boat and both the songs are the same
+        ResetMusicStuff() -- Making sure we always play by doing this
     end
+    C_Timer.After(0, UpdateZoneMusic)
 end)
 
 -- Also check how to save variables locally, to keep debug activated and the random stuff underneath etc
@@ -109,3 +94,8 @@ end)
 
 -- Change zone data to be lists of songs, that we choose from randomly
 -- Same with tavern + encounter music etc
+
+-- Separate music toggle to separate script that calls different ones depending on situation
+-- So checks if flight -> flight music
+-- Checks if encounter -> Encounter
+-- Otherwise -> zone

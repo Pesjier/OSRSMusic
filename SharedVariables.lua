@@ -10,6 +10,11 @@ currentZone = nil
 currentSubZone = nil
 
 function PlayMusicInternal(songName)
+     -- Skip if music not enabled
+    if not C_CVar.GetCVarBool("Sound_EnableMusic") or not C_CVar.GetCVarBool("Sound_EnableAllSound") then
+        return
+    end
+    UpdatePlayingLabel(true, "Currently in " .. currentMusicState:lower()) -- Update label, this is shit but idc it works
     if not (songPlaying == songName) then
         PlayMusic("Interface\\AddOns\\OSRSMusic\\Music\\" .. songName)
         songPlaying = songName

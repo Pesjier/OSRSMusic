@@ -10,13 +10,13 @@ encounterPart:RegisterEvent("ENCOUNTER_START")
 encounterPart:RegisterEvent("ENCOUNTER_END")
 encounterPart:RegisterEvent("PLAYER_ENTERING_WORLD")
 
-local songToPlay = ""
+songToPlay = AzerothZones.encounterDefault
 
 local function PlayMusicLikeForRealThisTime()
     PlayMusicInternal(songToPlay)
 end
 
-local function PlayEncounterMusic(track)
+function PlayEncounterMusic(track)
     currentMusicState = "Encounter"
     songToPlay = track -- Can assume this will always be a valid track
     Print_Debug("OSRSMusic: Starting song: " .. track)
