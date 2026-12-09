@@ -8,7 +8,7 @@ local tavernMusic = AzerothZones.tavernMusic
 
 local playedSub = false
 
-local function Contains(table, value)
+function Contains(table, value)
     for _, v in ipairs(table) do
         if v == value then
             return true
@@ -99,3 +99,5 @@ end)
 -- So checks if flight -> flight music
 -- Checks if encounter -> Encounter
 -- Otherwise -> zone
+
+-- CHECK DEATH AND CHANGE SONGS

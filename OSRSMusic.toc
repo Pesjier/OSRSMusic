@@ -11,3 +11,10 @@ Panel.lua
 Encounters.lua
 FlightPath.lua
 MusicToggleHandling.lua
+SFX.lua
+SpellToSound.lua
+DeathSound.lua
+SkillUp.lua
+Money.lua
+EquipDetect.lua
+EpicDrop.lua

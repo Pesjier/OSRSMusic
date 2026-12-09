@@ -262,7 +262,7 @@ AzerothZones = {
 
         -- Desolace
         ["Desolace"] = "Long Way Home.ogg",
-        ["Nijel's Point"] = false,
+        ["Nijel's Point"] = "Elven_Guardians.ogg",
         ["Thunder Axe Fortress"] = "Barbarianism.ogg",
         ["Ethel Rethor"] = "Nightfall.ogg",
         ["Sargeron"] = "Deep Wildy.ogg",
@@ -434,7 +434,7 @@ AzerothZones = {
         ["The Maul"] = "Pest_Control.ogg",
         ["The Twin Colossals"] = "The_Doors_of_Dinh.ogg",
         ["Valley of Bones"] = "The_Depths.ogg",
-        ["Feathermoon Stronghold"] = "Spirit.ogg",
+        ["Feathermoon Stronghold"] = "Architects_of_Prifddinas.ogg",
         ["Gordunni Outpost"] = "The Tower.ogg",
         ["Isle of Dread"] = "The Tower.ogg",
         ["The Forgotten Coast"] = "Scape_Sail.ogg",
@@ -986,7 +986,7 @@ AzerothZones = {
         ["Owl Wing Thicket"] = "Pheasant_Peasant.ogg",
         ["Starfall Village"] = "Arboretum.ogg",
         ["The Hidden Grove"] = false,
-        ["The Ruins of Kel'Theril"] = "Arcane.ogg",
+        ["The Ruins of Kel'Theril"] = "Elven_Guardians.ogg",
         ["Timbermaw Post"] = "Dogs of War.ogg",
         ["Winterfall Village"] = "Gnomeball.ogg",
 
