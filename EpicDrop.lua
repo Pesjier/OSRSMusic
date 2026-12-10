@@ -10,6 +10,6 @@ frame:SetScript("OnEvent", function(self, event, msg)
     local _, _, quality = GetItemInfo(itemLink)
 
     if quality == 4 then
-        PlaySoundFile("Interface\\AddOns\\OSRSMusic\\SFX\\Found_gem.wav", "Master")
+        PlaySoundFile("Interface\\AddOns\\OSRSMusic\\SFX\\Found_gem.ogg", "SFX")
     end
 end)

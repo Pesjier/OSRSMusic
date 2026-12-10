@@ -2,7 +2,7 @@ local frame = CreateFrame("Frame")
 frame:RegisterEvent("PLAYER_DEAD")
 
 frame:SetScript("OnEvent", function(self, event)
-    PlaySoundFile("Interface\\AddOns\\OSRSMusic\\SFX\\RuneScape Music You Are Dead.ogg", "Master")
+    PlaySoundFile("Interface\\AddOns\\OSRSMusic\\SFX\\RuneScape Music You Are Dead.ogg", "SFX")
 end)
 
 local releaseHandle = CreateFrame("Frame")

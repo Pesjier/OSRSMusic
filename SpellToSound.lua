@@ -19,7 +19,7 @@ frame:SetScript("OnEvent", function(self, event, unitTarget, castGUID, spellID)
     end
 
     -- If it exists in list
-    local dontChannel = Contains(DontChannel, spellName)
+    local dontChannel = not Contains(DoChannel, spellName)
 
     if event == "UNIT_SPELLCAST_START" then
         if dontChannel then
@@ -39,7 +39,7 @@ frame:SetScript("OnEvent", function(self, event, unitTarget, castGUID, spellID)
         if SharedVariables.debugEnabled then
             print("OSRSMusic: Playing sfx " .. sfx)
         end
-        PlaySoundFile("Interface\\AddOns\\OSRSMusic\\SFX\\" .. sfx, "Master")
+        PlaySoundFile("Interface\\AddOns\\OSRSMusic\\SFX\\" .. sfx, "SFX")
     elseif SharedVariables.debugEnabled then
         print("OSRSMusic: No sound found for spell.")
     end
@@ -51,14 +51,14 @@ windfury:RegisterEvent("UNIT_COMBAT")
 
 windfury:SetScript("OnEvent", function(self, event, arg1, arg2)
     if arg1 == "softinteract" and arg2 == "WOUND" then
-        PlaySoundFile("Interface\\AddOns\\OSRSMusic\\SFX\\Tzhaar_xil_attack_multiblade.ogg", "Master")
+        PlaySoundFile("Interface\\AddOns\\OSRSMusic\\SFX\\Tzhaar_xil_attack_multiblade.ogg", "SFX")
     elseif arg1 == "player" and arg2 == "WOUND" then
-        PlaySoundFile("Interface\\AddOns\\OSRSMusic\\SFX\\Runescape Man Hit Sound Effect.ogg", "Master")
+        PlaySoundFile("Interface\\AddOns\\OSRSMusic\\SFX\\Runescape Man Hit Sound Effect.ogg", "SFX")
     elseif arg1 == "target" and arg2 == "WOUND" then
-        PlaySoundFile("Interface\\AddOns\\OSRSMusic\\SFX\\Dwarf_hit.ogg", "Master")
-    elseif (arg1 == "target" or arg1 == "player") and arg2 == "MISS" then
-        PlaySoundFile("Interface\\AddOns\\OSRSMusic\\SFX\\Swordclash4.ogg", "Master")
+        -- PlaySoundFile("Interface\\AddOns\\OSRSMusic\\SFX\\Dwarf_hit.ogg", "SFX")
+    elseif (arg1 == "target" or arg1 == "player") and (arg2 == "MISS" or arg2 == "PARRY") then
+        PlaySoundFile("Interface\\AddOns\\OSRSMusic\\SFX\\Swordclash4.ogg", "SFX")
     elseif arg1 == "player" and arg2 == "HEAL" then
-        PlaySoundFile("Interface\\AddOns\\OSRSMusic\\SFX\\Prayer_recharge.wav", "Master")
+        PlaySoundFile("Interface\\AddOns\\OSRSMusic\\SFX\\Prayer_recharge.ogg", "SFX")
     end
 end)

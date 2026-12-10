@@ -7,7 +7,7 @@ frame:SetScript("OnEvent", function(self, event)
     local currentMoney = GetMoney()
 
     if currentMoney > previousMoney then
-        PlaySoundFile("Interface\\AddOns\\OSRSMusic\\SFX\\Coins.wav", "Master")
+        PlaySoundFile("Interface\\AddOns\\OSRSMusic\\SFX\\Coins.ogg", "SFX")
     end
 
     previousMoney = currentMoney
