@@ -57,7 +57,7 @@ local rangedWeaponSkills = {
 frame:RegisterEvent("CHAT_MSG_SKILL")
 
 frame:SetScript("OnEvent", function(self, event, msg)
-    if not msg then 
+    if msg == nil or not canaccessvalue(msg) then 
         return 
     end
 
