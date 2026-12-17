@@ -274,7 +274,7 @@ SpellsToSounds = {
     ["Hearthstone"] = "Portal_teleport.ogg",
     ["Food"] = "Eating.ogg",
     ["Drink"] = "Liquid.ogg",
-    ["Opening"] = "Level_up_fireworks.ogg",
+    ["Opening"] = false,
 }
 
 DoChannel = {
@@ -284,5 +284,4 @@ DoChannel = {
     "Evocation",
     "Blizzard",
     "Penance",
-    "Opening",
 }

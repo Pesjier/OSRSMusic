@@ -19,6 +19,9 @@ AzerothZones = {
         ["Ravasaur Hunters"] = false, -- Izha + Tor
         ["Direhorn Matriarch"] = false,
         ["Nanaya"] = false,
+
+        -- Raids
+        ["Onyxia"] = "On_Thin_Ice.ogg",
     },
     encounterDefault = "Roots_and_Flutes.ogg",
 
@@ -132,9 +135,9 @@ AzerothZones = {
         ["The Furnace"] = false,
 
         -- Raids
-        ["Barrow Deeps"] = "Courage.ogg",
+        ["The Barrow Deeps"] = "Courage.ogg",
         ["Hyjal Summit"] = "Wilderness.ogg",
-        ["Onyxia's Lair"] = "In the Pits.ogg",
+        ["Onyxia's Lair"] = "Attack_2.ogg",
 
 
         -- Alterac Mountains
@@ -474,6 +477,7 @@ AzerothZones = {
         ["Hall of Explorers"] = "Baroque.ogg",
         ["The Library"] = "Baroque.ogg",
         ["The Military Ward"] = "Are_You_Not_Entertained.ogg",
+        ["Hall of Arms"] = "Are_You_Not_Entertained.ogg",
         ["The High Seat"] = "Dwarven_Domain.ogg",
         ["Gates of Ironforge"] = "Adventure.ogg",
 

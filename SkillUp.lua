@@ -61,6 +61,9 @@ frame:SetScript("OnEvent", function(self, event, msg)
         return 
     end
 
+    -- Always play fireworks
+    PlaySoundFile("Interface\\AddOns\\OSRSMusic\\SFX\\Level_up_fireworks.ogg", "SFX")
+
     if msg:find("Defense", 1, true) then
         PlaySoundFile("Interface\\AddOns\\OSRSMusic\\SFX\\Skills\\Defence_Level_Up!!.ogg", "SFX")
         return

@@ -10,7 +10,6 @@ releaseHandle:RegisterEvent("PLAYER_ALIVE")
 
 releaseHandle:SetScript("OnEvent", function(self, event)   
     if event == "PLAYER_ALIVE" and UnitIsGhost("player") then
-        print("Dead")
         ResetMusicStuff()
         C_Timer.After(3, UpdateZoneMusic)
     end
